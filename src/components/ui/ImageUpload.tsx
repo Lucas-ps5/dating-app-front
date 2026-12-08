@@ -342,7 +342,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           compressedBlob instanceof File
             ? compressedBlob
             : new File([compressedBlob], file.name, {
-                type: compressedBlob.type || mimeType,
+                type: (compressedBlob as Blob).type || mimeType,
                 lastModified: Date.now(),
               });
 

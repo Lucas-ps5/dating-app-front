@@ -68,10 +68,7 @@ const Chip: React.FC<React.PropsWithChildren<{ className?: string }>> = ({
 /* Composant                                                                   */
 /* -------------------------------------------------------------------------- */
 
-const UserCardBase: React.FC<UserCardProps> = ({
-  user,
-  variant = "grid",
-}) => {
+const UserCardBase: React.FC<UserCardProps> = ({ user, variant = "grid" }) => {
   const { t } = useTranslation("discover");
   const [imageError, setImageError] = useState(false);
 
@@ -165,7 +162,7 @@ const UserCardBase: React.FC<UserCardProps> = ({
     <article className="group relative isolate overflow-hidden rounded-2xl border border-border/70 bg-card transition-[border-color,box-shadow] duration-300 hover:border-zinc-500/50 hover:shadow-2xl">
       {stretchedLink}
 
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-zinc-900">
+      <div className="relative aspect-3/4 w-full overflow-hidden bg-zinc-900">
         {photoUrl ? (
           <Image
             isLocal={false}
@@ -180,7 +177,7 @@ const UserCardBase: React.FC<UserCardProps> = ({
         )}
 
         {/* Voile : renforce la lisibilité du texte, surtout en bas */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent" />
 
         {/* Badges du haut */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">

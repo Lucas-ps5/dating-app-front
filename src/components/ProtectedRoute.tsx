@@ -68,6 +68,13 @@ export default function ProtectedRoute({
     [],
   );
 
+  useEffect(() => {
+    if (!loading && !authenticated && keycloak) {
+      // If not authenticated (or session expired), initiate Keycloak login
+      keycloak.login();
+    }
+  }, [loading, authenticated, keycloak]);
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -77,8 +84,6 @@ export default function ProtectedRoute({
   }
 
   if (!authenticated) {
-    // If not authenticated, initiate Keycloak login
-    keycloak?.login();
     return null;
   }
 

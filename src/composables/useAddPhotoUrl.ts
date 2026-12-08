@@ -1,11 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { Users } from "@/api/users";
 
-export const useAddPhotoUrl = (keycloakId: string) => {
+export const useAddPhotoUrl = () => {
   return useMutation({
     mutationFn: async (imageUrl: string) => {
       const { data, error } = await Users.addPhotoUrl({
-        path: { keycloakId },
         body: { imageUrl },
       });
 

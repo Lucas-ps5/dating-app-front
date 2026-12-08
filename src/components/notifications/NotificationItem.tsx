@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import { Link, useNavigate } from "react-router";
-import { Eye, Heart, Check, User, Sparkles } from "lucide-react";
+import { Eye, Heart, User, Sparkles } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { NotificationType } from "@/api/notifications";
 import type { Notification } from "@/api/notifications";
@@ -104,7 +104,7 @@ export const NotificationItem: React.FC<NotificationItemProps> = ({
       className={`group relative flex items-start gap-4 p-4 sm:p-5 rounded-2xl border transition-colors cursor-pointer hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
         isRead
           ? "bg-card/60 border-border/60"
-          : "bg-primary/[0.05] border-primary/25 shadow-sm"
+          : "bg-primary/5 border-primary/25 shadow-sm"
       }`}
     >
       {/* Avatar + type icon */}

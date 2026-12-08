@@ -107,7 +107,7 @@ export const UserProfilePage: React.FC = () => {
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
 
   const handleSendMessage = async (content: string) => {
-    if (user.id) {
+    if (user?.id) {
       sendMessage({ receiverId: user.id, content });
     }
   };
@@ -248,6 +248,7 @@ export const UserProfilePage: React.FC = () => {
 
   const hasLanguages =
     !!user.languagesSpoken && user.languagesSpoken.length > 0;
+  const languages = user.languagesSpoken ?? [];
   const hasRelationshipTypes =
     !!user.relationshipTypesSought && user.relationshipTypesSought.length > 0;
   const hasPersonalDetails =
@@ -258,8 +259,7 @@ export const UserProfilePage: React.FC = () => {
     !!user.hasChildren ||
     !!user.wantsChildren;
   const hasInterests =
-    (!!user.sexualInterests && user.sexualInterests.length > 0) ||
-    !!user.fantasiesText;
+    !!user.sexualInterests && user.sexualInterests.length > 0;
 
   const messageButton = (
     <button
@@ -542,7 +542,7 @@ export const UserProfilePage: React.FC = () => {
                     className="sm:col-span-2"
                   >
                     <span className="flex flex-wrap gap-1.5 mt-1">
-                      {user.languagesSpoken.map((lang: string) => (
+                      {languages.map((lang: string) => (
                         <Chip key={lang}>{lang}</Chip>
                       ))}
                     </span>
@@ -564,7 +564,7 @@ export const UserProfilePage: React.FC = () => {
                   ))}
                 </div>
               )}
-              {user.fantasiesText && (
+              {/* {user.fantasiesText && (
                 <div className="p-3 rounded-xl bg-secondary/60 border border-border/40">
                   <span className="text-xs text-muted-foreground block mb-1">
                     {t("profilePage.fantasies")}
@@ -573,7 +573,7 @@ export const UserProfilePage: React.FC = () => {
                     {user.fantasiesText}
                   </p>
                 </div>
-              )}
+              )} */}
             </SectionCard>
           )}
 

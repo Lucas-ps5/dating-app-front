@@ -8,12 +8,8 @@ import {
   ArrowLeft,
   Baby,
   Calendar,
-  Eye,
-  EyeOff,
   Flame,
-  Globe,
   Heart,
-  ImageIcon,
   Loader2,
   MapPin,
   Power,
@@ -21,7 +17,6 @@ import {
   SlidersHorizontal,
   Sparkles,
   User,
-  Users,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -63,10 +58,6 @@ import { Toggle } from "@/components/ui/toggle";
  * `as const satisfies` : on garde les types littÃ©raux (utiles pour yup)
  * tout en vÃ©rifiant la compatibilitÃ© avec les types de l'API.
  */
-
-
-
-
 
 /* ---- Helpers de validation ---- */
 /* ---- Validation schema ---- */
@@ -447,7 +438,7 @@ export const EditProfilePage: FC = () => {
           : undefined,
       city: user.city ?? "",
       country: user.country ?? "",
-      isActive: user.isActive ?? true,
+      isActive: true,
       preferences: {
         ageMin: parseNum(
           prefs.ageMin ?? prefs.age_min ?? userAny.ageMin ?? userAny.age_min,
@@ -480,24 +471,21 @@ export const EditProfilePage: FC = () => {
       },
       relationshipTypesSought: user.relationshipTypesSought ?? [],
       sexualInterests: user.sexualInterests ?? [],
-      fantasiesText: user.fantasiesText ?? "",
+      fantasiesText: "",
       hasChildren: user.hasChildren ?? undefined,
       wantsChildren: user.wantsChildren ?? undefined,
-      relationshipTypesSoughtVisibility:
-        user.relationshipTypesSoughtVisibility ?? undefined,
-      sexualInterestsVisibility: user.sexualInterestsVisibility ?? undefined,
-      fantasiesTextVisibility: user.fantasiesTextVisibility ?? undefined,
-      hasChildrenVisibility: user.hasChildrenVisibility ?? undefined,
-      wantsChildrenVisibility: user.wantsChildrenVisibility ?? undefined,
+      relationshipTypesSoughtVisibility: undefined,
+      sexualInterestsVisibility: undefined,
+      fantasiesTextVisibility: undefined,
+      hasChildrenVisibility: undefined,
+      wantsChildrenVisibility: undefined,
     };
   }, [user]);
 
   const {
     register,
     handleSubmit,
-    reset,
     watch,
-    getValues,
     setValue,
     control,
     formState: { errors, isDirty },
@@ -1098,9 +1086,10 @@ export const EditProfilePage: FC = () => {
               </span>
             </div>
             <Toggle
-              checked={isActive !== false}
-              label={t("edit.form.isActive")}
-              onChange={(v) => setValue("isActive", v, { shouldDirty: true })}
+              pressed={isActive !== false}
+              onPressedChange={(v) =>
+                setValue("isActive", v, { shouldDirty: true })
+              }
             />
           </div>
         </Section>

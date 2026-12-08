@@ -31,9 +31,6 @@ export function resolveImageUrl(
   url: string,
   isLocal: boolean,
 ): string | undefined {
-  const backendURL: string | undefined =
-    import.meta.env.VITE_REST_API_BASE_URL + "/media/";
-
   if (!url) return undefined;
   if (!isLocal) return url;
 

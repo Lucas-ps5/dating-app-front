@@ -25,7 +25,6 @@ export const DiscoverPage: React.FC = () => {
   const { t } = useTranslation("discover");
   const [searchParams, setSearchParams] = useSearchParams();
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [showLocationPrompt, setShowLocationPrompt] = useState(false);
 
   const {
     gender,
@@ -117,7 +116,6 @@ export const DiscoverPage: React.FC = () => {
 
   const handleRefreshLocation = async () => {
     await refreshCoordinates();
-    setShowLocationPrompt(false);
     refetch();
   };
 

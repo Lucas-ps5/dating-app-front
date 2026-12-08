@@ -1,7 +1,6 @@
 import { Users } from "@/api/users";
 import type { UpdateLocationRequest } from "@/api/users";
 import { getCoordinates } from "./geolocation";
-import { getKeycloak } from "@/plugins/keycloakInstance";
 
 const LAST_LOCATION_UPDATE_KEY = "hmeet_last_location_update";
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -45,7 +44,7 @@ export const shouldUpdateLocation = (): boolean => {
 /**
  * Update the current user's location
  */
-export const updateCurrentUserLocation = async (): Promise<void> => {
+export const updateCurrentUserLocation = async (userId: string): Promise<void> => {
   try {
     const coords = await getCoordinates();
     if (!coords) {
@@ -60,6 +59,9 @@ export const updateCurrentUserLocation = async (): Promise<void> => {
 
     const { error } = await Users.updateMyLocation({
       body: locationData,
+      headers: {
+        "x-user-id": userId,
+      },
     });
 
     if (error) {
@@ -77,8 +79,8 @@ export const updateCurrentUserLocation = async (): Promise<void> => {
 /**
  * Check if location needs updating (7+ days old) and update if necessary
  */
-export const checkAndUpdateLocationIfNeeded = async (): Promise<void> => {
+export const checkAndUpdateLocationIfNeeded = async (userId: string): Promise<void> => {
   if (shouldUpdateLocation()) {
-    await updateCurrentUserLocation();
+    await updateCurrentUserLocation(userId);
   }
 };

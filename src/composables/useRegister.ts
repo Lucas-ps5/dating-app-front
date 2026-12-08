@@ -100,8 +100,8 @@ export const useRegister = ({
       password: values.password,
       gender: values.gender as "male" | "female",
       birthdate: values.dateOfBirth,
-      latitude: values.latitude,
-      longitude: values.longitude,
+      latitude: values.latitude ?? 0,
+      longitude: values.longitude ?? 0,
     }),
   );
 

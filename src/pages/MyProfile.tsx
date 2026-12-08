@@ -37,7 +37,6 @@ import {
   formatHeight,
   formatProfileVisibility,
   formatRelationshipTypes,
-  formatWantsChildren,
 } from "@/utils/profile";
 import { capitalize } from "@/utils/text";
 import { hasNumber } from "@/utils/numbers";
@@ -250,23 +249,8 @@ export const MyProfilePage: React.FC = () => {
   }, [user?.photos]);
 
   /* Visibilité : regroupée si tous les champs partagent le même réglage. */
-  const visibilityEntries = useMemo(() => {
-    if (!user) return [];
-    return [
-      {
-        key: "relationshipTypesSoughtVisibility",
-        value: user.relationshipTypesSoughtVisibility,
-      },
-      {
-        key: "sexualInterestsVisibility",
-        value: user.sexualInterestsVisibility,
-      },
-      { key: "fantasiesTextVisibility", value: user.fantasiesTextVisibility },
-      { key: "hasChildrenVisibility", value: user.hasChildrenVisibility },
-      { key: "wantsChildrenVisibility", value: user.wantsChildrenVisibility },
-    ].filter((e): e is { key: string; value: NonNullable<typeof e.value> } =>
-      Boolean(e.value),
-    );
+  const visibilityEntries = useMemo<{ key: string; value: string }[]>(() => {
+    return [];
   }, [user]);
 
   if (isLoading) {
@@ -324,7 +308,8 @@ export const MyProfilePage: React.FC = () => {
   const hasInterests = Boolean(
     user.sexualInterests && user.sexualInterests.length > 0,
   );
-  const hasInterestsOrFantasies = hasInterests || Boolean(user.fantasiesText);
+  const hasInterestsOrFantasies = hasInterests;
+  const isActive = true;
 
   const allSameVisibility =
     visibilityEntries.length > 1 &&
@@ -398,20 +383,20 @@ export const MyProfilePage: React.FC = () => {
                   {genderLabel}
                 </Badge>
               )}
-              {typeof user.isActive === "boolean" && (
+              {typeof isActive === "boolean" && (
                 <Badge
                   className={
-                    user.isActive
+                    isActive
                       ? "border-success/25 bg-success/10 text-success"
                       : "border-destructive/25 bg-destructive/10 text-destructive"
                   }
                 >
-                  {user.isActive ? (
+                  {isActive ? (
                     <CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   ) : (
                     <CircleX className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                  {t(user.isActive ? "status.active" : "status.inactive")}
+                  {t(isActive ? "status.active" : "status.inactive")}
                 </Badge>
               )}
               {heightLabel && (
@@ -621,7 +606,7 @@ export const MyProfilePage: React.FC = () => {
                   ))}
                 </ul>
               )}
-              {user.fantasiesText && <Prose>{user.fantasiesText}</Prose>}
+              {/* {user.fantasiesText && <Prose>{user.fantasiesText}</Prose>} */}
             </Card>
           )}
 
